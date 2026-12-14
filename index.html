@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candela Meilán Hidalgo - Tarjeta Digital</title>
+    <style>
+        :root {
+            --bg-color: #f7f4f0;
+            --card-bg: #ffffff;
+            --text-main: #2c221e;
+            --text-muted: #6b5b53;
+            --accent: #8c6d53;
+            --accent-hover: #6d523e;
+            --leopard-1: #d4bda8;
+            --leopard-2: #4a382b;
+            --shadow: rgba(74, 56, 43, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Fondo sutil con inspiración minimalista/leopardo elegante */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(var(--leopard-1) 1px, transparent 1px), radial-gradient(var(--leopard-1) 1px, var(--bg-color) 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 420px;
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 40px var(--shadow);
+            text-align: center;
+            border: 1px solid rgba(140, 109, 83, 0.15);
+            position: relative;
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .avatar-container {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 24px auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--leopard-1), var(--leopard-2));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(74, 56, 43, 0.15);
+            position: relative;
+        }
+
+        .avatar-inner {
+            width: 102px;
+            height: 102px;
+            background-color: var(--card-bg);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.2rem;
+            color: var(--leopard-2);
+            font-weight: 300;
+            letter-spacing: -1px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .career {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(140, 109, 83, 0.15);
+        }
+
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--text-main);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--leopard-2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(44, 34, 30, 0.15);
+        }
+
+        .btn-secondary {
+            background-color: #f0ece6;
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e4ddd4;
+            transform: translateY(-2px);
+        }
+
+        .btn-secret {
+            background: linear-gradient(135deg, var(--leopard-1), var(--accent));
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .btn-secret:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(140, 109, 83, 0.2);
+        }
+
+        .secret-message {
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #f7f4f0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--leopard-2);
+            font-style: italic;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px dashed var(--accent);
+        }
+
+        .secret-message.show {
+            opacity: 1;
+            max-height: 100px;
+            margin-top: 20px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="avatar-container">
+            <div class="avatar-inner">CM</div>
+        </div>
+
+        <h1>Candela Meilán Hidalgo</h1>
+        <div class="career">Doble Grado en Derecho y Criminología</div>
+
+        <div class="links-container">
+            <!-- Botón LinkedIn -->
+            <a href="https://www.linkedin.com/in/candelameilanhidalgo?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="btn btn-primary">
+                LinkedIn Profesional
+            </a>
+
+            <!-- Botón Instagram -->
+            <a href="https://www.instagram.com/goto?url=CAESXgHEIkXXh8FY5baPlcrsmA3ML_ZqZKxCd_rlvQ1kTnPw5g9iJU1yGyAKmG6aRTnaJtPd-p5gzu6liPOEpW9ol7SY0Q3PcXhaRV3PqcTDbI8s-gn0ehsJGoamCqo7nSM" target="_blank" class="btn btn-secondary">
+                Instagram Personal
+            </a>
+
+            <!-- Botón Mensaje Secreto -->
+            <button class="btn btn-secret" id="secretBtn">
+                ✨ Mensaje Especial
+            </button>
+        </div>
+
+        <div class="secret-message" id="secretMsg">
+            “guapa, lista y penalista”
+        </div>
+
+        <div class="footer">
+            Digital Business Card &bull; 2026
+        </div>
+    </div>
+
+    <script>
+        const secretBtn = document.getElementById('secretBtn');
+        const secretMsg = document.getElementById('secretMsg');
+
+        secretBtn.addEventListener('click', () => {
+            secretMsg.classList.toggle('show');
+            if (secretMsg.classList.contains('show')) {
+                secretBtn.textContent = "✨ Ocultar Mensaje";
+            } else {
+                secretBtn.textContent = "✨ Mensaje Especial";
+            }
+        });
+    </script>
+
+</body>
+</html>
